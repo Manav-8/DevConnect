@@ -11,6 +11,7 @@ public class DeveloperResponseDTO {
     private Long id;
     private String name;
     private String email;
+    private String phoneNumber;
     private String bio;
     private Double yearsOfExperience;
     private String githubUrl;
@@ -27,6 +28,7 @@ public class DeveloperResponseDTO {
         response.id = developer.getDeveloperId();
         response.name = developer.getName();
         response.email = developer.getEmail();
+        response.phoneNumber = developer.getPhoneNumber();
         response.bio = developer.getBio();
         response.yearsOfExperience = developer.getYearsOfExperience();
         response.githubUrl = developer.getGitHubURL();
@@ -45,7 +47,7 @@ public class DeveloperResponseDTO {
             response.skills = List.of();
         }
 
-        response.activeProjectCount = developer.getActiveProjectCount();
+        response.activeProjectCount = developer.getProjectsOwned() == null ? 0 : developer.getProjectsOwned().size();
 
         response.createdAt = developer.getCreatedAt();
         response.updatedAt = developer.getUpdatedAt();
@@ -76,6 +78,9 @@ public class DeveloperResponseDTO {
     public void setEmail(String email) {
         this.email = email;
     }
+
+    public String getPhoneNumber() { return phoneNumber; }
+    public void setPhoneNumber(String phoneNumber) { this.phoneNumber = phoneNumber; }
 
     public String getBio() {
         return bio;

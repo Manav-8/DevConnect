@@ -1,0 +1,98 @@
+@baseUrl = http://localhost:8080/api/v1
+
+### Create developer (set skillIds to existing IDs, or [] if none)
+POST {{baseUrl}}/developers
+Content-Type: application/json
+
+{
+  "name": "Asha Example",
+  "email": "asha@example.com",
+  "phoneNumber": "+919876543210",
+  "bio": "Backend developer",
+  "yearsOfExperience": 2,
+  "githubUrl": "https://github.com/asha",
+  "linkedInUrl": "https://www.linkedin.com/in/asha",
+  "skillIds": []
+}
+
+### List developers
+GET {{baseUrl}}/developers
+
+### Retrieve developer
+GET {{baseUrl}}/developers/1
+
+### Search developers by skill
+GET {{baseUrl}}/developers/search?skill=Java
+
+### Full update developer
+PUT {{baseUrl}}/developers/1
+Content-Type: application/json
+
+{
+  "name": "Asha Example",
+  "email": "asha@example.com",
+  "phoneNumber": "+919876543210",
+  "bio": "Updated backend developer profile",
+  "yearsOfExperience": 3,
+  "githubUrl": "https://github.com/asha",
+  "linkedInUrl": "https://www.linkedin.com/in/asha",
+  "skillIds": []
+}
+
+### Partial update; other fields remain unchanged
+PATCH {{baseUrl}}/developers/1
+Content-Type: application/json
+
+{
+  "bio": "Focused on Spring Boot"
+}
+
+### Create project (use an existing developer ID)
+POST {{baseUrl}}/projects
+Content-Type: application/json
+
+{
+  "projectTitle": "DevConnect Demo",
+  "description": "A sample collaboration project",
+  "ownerId": 1,
+  "githubUrl": "https://github.com/example/devconnect-demo",
+  "techStackSkillIds": []
+}
+
+### List projects
+GET {{baseUrl}}/projects
+
+### Retrieve project
+GET {{baseUrl}}/projects/1
+
+### Search projects by skill
+GET {{baseUrl}}/projects/search?skill=Java
+
+### Projects owned by or involving a developer
+GET {{baseUrl}}/projects/developers/1
+
+### Full update project
+PUT {{baseUrl}}/projects/1
+Content-Type: application/json
+
+{
+  "projectTitle": "DevConnect Demo Updated",
+  "description": "Updated project description",
+  "ownerId": 1,
+  "githubUrl": "https://github.com/example/devconnect-demo",
+  "techStackSkillIds": []
+}
+
+### Partial update project
+PATCH {{baseUrl}}/projects/1
+Content-Type: application/json
+
+{
+  "description": "A changed description"
+}
+
+### Unknown developer (expect 404)
+GET {{baseUrl}}/developers/999999
+
+### Unknown project (expect 404)
+GET {{baseUrl}}/projects/999999
